@@ -2,6 +2,7 @@ export interface Itinerary {
   destination: string;
   days: number;
   budget: number;
+  preferences?: string[];
 }
 
 export interface PlannedTrip {

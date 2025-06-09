@@ -1,34 +1,53 @@
-import express from 'express';
-import bodyParser from 'body-parser';
-import { createWallet } from './modules/auth/wallet';
-import { calculateReward } from './modules/rewards/rewardEngine';
-import { planTrip } from './modules/planner/planner';
+// Minimal HTTP server exposing wallet, reward and trip planning endpoints.
 
-const app = express();
-app.use(bodyParser.json());
+declare var require: any;
+declare var module: any;
+declare var process: any;
+const http = require('http');
+const { createWallet } = require('./modules/auth/wallet');
+const { calculateReward } = require('./modules/rewards/rewardEngine');
+const { planTrip } = require('./modules/planner/planner');
 
-app.post('/wallet', (req, res) => {
-  const wallet = createWallet();
-  res.json(wallet);
+function parseBody(req: any, cb: (data: any) => void) {
+  let body = '';
+  req.on('data', (chunk: any) => (body += chunk));
+  req.on('end', () => {
+    try {
+      cb(JSON.parse(body || '{}'));
+    } catch {
+      cb({});
+    }
+  });
+}
+
+const server = http.createServer((req: any, res: any) => {
+  if (req.method === 'POST' && req.url === '/wallet') {
+    const wallet = createWallet();
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify(wallet));
+  } else if (req.method === 'POST' && req.url === '/reward') {
+    parseBody(req, (data) => {
+      const reward = calculateReward(Number(data.steps || 0));
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ reward }));
+    });
+  } else if (req.method === 'POST' && req.url === '/plan') {
+    parseBody(req, (data) => {
+      const result = planTrip(data.itinerary);
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(result));
+    });
+  } else {
+    res.writeHead(404);
+    res.end('Not found');
+  }
 });
 
-app.post('/reward', (req, res) => {
-  const { steps } = req.body;
-  const reward = calculateReward(steps);
-  res.json({ reward });
-});
-
-app.post('/plan', (req, res) => {
-  const { itinerary } = req.body;
-  const result = planTrip(itinerary);
-  res.json(result);
-});
-
-export default app;
+export default server;
 
 if (require.main === module) {
   const PORT = process.env.PORT || 3000;
-  app.listen(PORT, () => {
+  server.listen(PORT, () => {
     console.log(`TRiP-GO server running on port ${PORT}`);
   });
 }

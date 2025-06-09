@@ -3,11 +3,13 @@
     "target": "ES2019",
     "module": "commonjs",
     "outDir": "dist",
-    "rootDir": "src",
+    "rootDir": ".",
     "strict": true,
-    "esModuleInterop": true
+    "esModuleInterop": true,
+    "skipLibCheck": true
   },
-  "exclude": [
-    "tests"
+  "include": [
+    "src/**/*",
+    "tests/**/*"
   ]
 }
