@@ -6,7 +6,7 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/app.js",
-    "test": "jest"
+    "test": "npm run build && node --test dist/tests/*.js"
   },
   "keywords": [],
   "author": "",
