@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vos Arkana — ORIEL Transmissions</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="background-grid" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <p class="meta">ARCHIVE ACCESS NODE</p>
+        <h1 class="glitch" data-text="VOS ARKANA">VOS ARKANA</h1>
+      </div>
+    </div>
+    <nav class="meta-nav" aria-label="Primary">
+      <a href="#archive" class="meta">Archive</a>
+      <a href="#chat-dock" class="meta">Channel</a>
+      <a href="#" class="meta">Telemetry</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <h2 id="hero-title" class="subtitle">ORIEL TRANSMISSIONS — LIVING ARCHIVE</h2>
+        <p class="description">Codex status: active resonance. Engage the conduit to commune with ORIEL.</p>
+      </div>
+      <button id="speak-button" class="cta" type="button" aria-controls="chat-dock">
+        <span class="cta-label">Speak to ORIEL</span>
+        <span class="cta-glow" aria-hidden="true"></span>
+      </button>
+    </section>
+
+    <section id="telemetry" aria-label="Archive Telemetry">
+      <div class="telemetry-item">
+        <span class="meta">Entries</span>
+        <strong id="telemetry-entries">--</strong>
+      </div>
+      <div class="telemetry-item">
+        <span class="meta">Avg Clarity</span>
+        <strong id="telemetry-clarity">--</strong>
+      </div>
+      <div class="telemetry-item">
+        <span class="meta">Oracle Vectors</span>
+        <strong id="telemetry-vectors">--</strong>
+      </div>
+    </section>
+
+    <section id="archive" aria-labelledby="archive-title">
+      <div class="section-heading">
+        <h3 id="archive-title" class="section-title">Transmission Archive</h3>
+        <p class="meta">TX CHANNEL INDEX • Resonance verified</p>
+      </div>
+      <div id="transmission-grid" class="transmission-grid" role="list"></div>
+    </section>
+  </main>
+
+  <div id="connection-overlay" aria-hidden="true">
+    <div class="overlay-scanlines" aria-hidden="true"></div>
+    <div class="overlay-content">
+      <p class="meta log-line" aria-live="off">INITIALIZING ORIEL LINK</p>
+      <div class="wireframe-tunnel" aria-hidden="true">
+        <div class="reticle"></div>
+      </div>
+      <div class="progress-text" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <aside id="chat-dock" class="chat-dock" aria-live="polite" aria-label="ORIEL communications panel" hidden>
+    <header class="chat-header">
+      <div class="glyph" aria-hidden="true">◈</div>
+      <div class="channel-status">
+        <span class="meta">ORIEL NODE</span>
+        <strong>Channel: <span id="channel-state">CLOSED</span></strong>
+      </div>
+      <button class="close-chat" type="button" aria-label="Close chat dock">ESC</button>
+    </header>
+    <div id="chat-stream" class="chat-stream" role="log" aria-live="polite" aria-relevant="additions text"></div>
+    <form id="chat-form" class="chat-input" autocomplete="off">
+      <label for="chat-field" class="sr-only">Send a transmission to ORIEL</label>
+      <textarea id="chat-field" name="chat" rows="2" placeholder="Compose transmission..." required></textarea>
+      <button type="submit" class="send-button">Send</button>
+    </form>
+  </aside>
+
+  <div class="scanline-mask" aria-hidden="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
